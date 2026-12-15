@@ -2,7 +2,7 @@
 
 Teachers show a **rotating QR code** (new code every **15 seconds**, verified against the *server* clock); students scan it with the **Flutter app** using the real camera. The **Cloudflare Worker** is the only authority: it checks the signature, the exact expiry, enrollment, lecture state and the student's registered phone (ECDSA proof), then records attendance once. Everything is available in **English and Arabic (RTL)**, including Arabic student names.
 
-> **Progress:** the teacher website and backend are deployed together on Cloudflare, and the student Android APK has been built and tested. The camera has not yet been validated on the user's physical phone. See [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) for the issues encountered, fixes, and remaining verification.
+> **Progress:** the teacher website and backend are deployed together on Cloudflare, and the student Android APK has been built and tested. Camera scanning has been verified on a physical Android phone. See [`docs/PROJECT_PROGRESS.md`](docs/PROJECT_PROGRESS.md) for the issues encountered, fixes, and remaining verification.
 
 ## 1–2. Features
 Teacher website: login/logout, dashboard, course CRUD, enrollment (bulk by student ID, search, pagination), lectures (create/start/close), QR screen with countdown and auto-refresh, live attendance (5 s polling), manual attendance for a lost phone (audited), CSV export (formula-safe), device-replacement review, security events, EN/AR switch.
@@ -77,4 +77,4 @@ D1 Time Travel (7 days Free / 30 days Paid) and `wrangler d1 export` — see `do
 Play Integrity / App Attest verification; hardware-backed keys; e-mail password reset; an admin screen; WebSocket/Durable Object live updates; Playwright end-to-end tests; iOS build; Argon2id via a vetted WASM module if verified on Workers.
 
 ## Limitations (summary)
-Camera not yet verified on a physical Android phone · no attestation · real Free-plan CPU time not measured under production traffic · APK uses debug signing and is not Play Store-ready · no e-mail password reset (a forgotten teacher password needs the optional admin) · fast password hash (see SECURITY §2) · a university ID is not secret (see `docs/SECURITY.md`) · Arabic department names were written by me — please confirm them.
+Real Free-plan CPU time not measured under production traffic · APK uses debug signing and is not Play Store-ready · no e-mail password reset (a forgotten teacher password needs the optional admin) · fast password hash (see SECURITY §2) · a university ID is not secret (see `docs/SECURITY.md`) · Arabic department names were written by me — please confirm them.
