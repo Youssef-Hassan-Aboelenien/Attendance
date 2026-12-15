@@ -2,7 +2,7 @@
 
 Teachers show a **rotating QR code** (new code every **15 seconds**, verified against the *server* clock); students scan it with the **Flutter app** using the real camera. The **Cloudflare Worker** is the only authority: it checks the signature, the exact expiry, enrollment, lecture state and the student's registered phone (ECDSA proof), then records attendance once. Everything is available in **English and Arabic (RTL)**, including Arabic student names.
 
-> **Runs on the Cloudflare Workers Free plan** (design checked against the documented limits; real CPU time still has to be confirmed after deploying). **Honest status.** Verified by automated runs in the authoring sandbox: backend (61 tests, strict typecheck), teacher website (11 tests, strict typecheck, production build), and a full HTTP smoke test (teacher self sign-up + login → course → roster → lecture → student sign-up and silent resume → QR → attendance → teacher allows a new phone → duplicate → real 15 s expiry → CSV → close). **Not verified:** the Flutter app (no Flutter SDK or pub.dev access — never compiled, analyzed or run), any real camera, Android build, Play Integrity / App Attest (not implemented), and any real Cloudflare deployment. See "Limitations" at the end and `docs/`.
+> This directory contains an earlier project snapshot. Refer to the top-level README and documentation for the current implementation and deployment status.
 
 ## 1–2. Features
 Teacher website: login/logout, dashboard, course CRUD, enrollment (bulk by student ID, search, pagination), lectures (create/start/close), QR screen with countdown and auto-refresh, live attendance (5 s polling), manual attendance for a lost phone (audited), CSV export (formula-safe), device-replacement review, security events, EN/AR switch.
@@ -58,15 +58,15 @@ cd backend && npm run typecheck && npm test       # 61 tests (incl. the Free-pla
 cd web && npm run typecheck && npm test           # 11 tests
 cd backend && npm run db:reset:local && npm run dev   # terminal 1
 cd backend && npm run smoke                       # terminal 2 (needs web/dist built to also check the site)
-cd mobile && flutter test                         # NOT run in authoring environment
+cd mobile && flutter test
 ```
 `docs/TESTING.md` lists what each suite covers.
 ## 26–27. Build
-`cd web && npm run build` → `web/dist`. Android: `cd mobile && flutter build apk --release --dart-define=API_BASE_URL=https://<worker-url>` (not run here).
+`cd web && npm run build` → `web/dist`. Android: `cd mobile && flutter build apk --release --dart-define=API_BASE_URL=https://<worker-url>`.
 ## 28–33. Cloudflare deployment
 `docs/DEPLOYMENT.md` (create D1, migrations, secrets, `wrangler deploy`, teacher join code, verification).
 ## 34. Troubleshooting
-* *Error 1102 / "exceeded CPU" after deploying* → tell me which endpoint (Worker CPU-time metric); every endpoint was designed to be far below the Free plan's 10 ms. · *429 / Error 1027* → the 100 000 requests/day Free limit; raise `POLL_MS` in `web/src/pages/LectureLive.tsx`. · *403 CSRF_REJECTED* → website must send `X-Requested-With` and be on the same origin. · *App can't reach the server on the emulator* → use `10.0.2.2` and a debug cleartext manifest, or https. · *Camera black / denied* → grant permission in Android settings; the app shows instructions. · *QR says expired* → scan the code currently displayed; phone and server clocks don't matter, but network delay does (≤ a few hundred ms is fine). · *Port 8787 busy* → stop old `wrangler dev`.
+* *Error 1102 / "exceeded CPU" after deploying* → inspect the Worker CPU-time metric and identify the endpoint; each endpoint is designed to stay below the Free plan's 10 ms limit. · *429 / Error 1027* → the 100 000 requests/day Free limit; raise `POLL_MS` in `web/src/pages/LectureLive.tsx`. · *403 CSRF_REJECTED* → website must send `X-Requested-With` and be on the same origin. · *App can't reach the server on the emulator* → use `10.0.2.2` and a debug cleartext manifest, or https. · *Camera black / denied* → grant permission in Android settings; the app shows instructions. · *QR says expired* → scan the code currently displayed; phone and server clocks don't matter, but network delay does (≤ a few hundred ms is fine). · *Port 8787 busy* → stop old `wrangler dev`.
 ## 35–36. Security and attestation
 `docs/SECURITY.md`. Rotating QR codes + device binding deter casual fraud but **cannot guarantee physical presence or stop live QR relaying**. Play Integrity / App Attest are **not implemented** (they need a Google Cloud project / Apple developer account and a physical device); devices are recorded as unattested.
 ## 37. Costs and limits
@@ -77,4 +77,4 @@ D1 Time Travel (7 days Free / 30 days Paid) and `wrangler d1 export` — see `do
 Play Integrity / App Attest verification; hardware-backed keys; e-mail password reset; an admin screen; WebSocket/Durable Object live updates; Playwright end-to-end tests; iOS build; Argon2id via a vetted WASM module if verified on Workers.
 
 ## Limitations (summary)
-Flutter app unbuilt/untested here · no real camera test · no attestation · real Free-plan CPU time not measured outside Cloudflare · no real deployment performed · no e-mail password reset (a forgotten teacher password needs the optional admin) · fast password hash (see SECURITY §2) · a university ID is not secret (see `docs/SECURITY.md`) · Arabic department names were written by me — please confirm them.
+This historical snapshot predates the current deployment; refer to the top-level README and documentation for current limitations.

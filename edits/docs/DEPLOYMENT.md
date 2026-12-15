@@ -2,7 +2,7 @@
 
 **Recommended arrangement (single Worker):** one Cloudflare Worker serves `/api/*` (Hono) **and** the built teacher website as static assets (`assets.run_worker_first: ["/api/*"]`, SPA fallback), with one D1 database. One origin means no CORS configuration and a first-party `SameSite=Strict` cookie. The Flutter app is built separately and talks to the Worker's `https://` URL.
 
-Nothing in this guide was executed against a real Cloudflare account (no credentials in the authoring environment). Commands were checked against `wrangler 4.x --help` and the Cloudflare docs; the **first real deploy is your verification** (see §10).
+This guide describes setup for a separate Cloudflare account. The active deployment status and verification are documented in [`../../docs/PROJECT_PROGRESS.md`](../../docs/PROJECT_PROGRESS.md).
 
 ## 0. Runs on the Workers Free plan
 The design was built around the Free plan limits (verified in Cloudflare's docs): 100 000 requests/day, 10 ms CPU per request, 50 D1 queries per invocation, D1 5 M rows read / 100 k rows written per day, 5 GB storage, 10 databases. How the code stays inside them is in `docs/SECURITY.md` §11 (HMAC password hashing instead of PBKDF2, ≤ 9 queries per endpoint, 5 s polling). Honest caveat: **CPU time per request could not be measured outside Cloudflare** — after deploying, look at the Worker's CPU-time metrics. Paid plan prices were not checked and are not needed.
@@ -59,5 +59,5 @@ Each teacher then opens `https://<url>/` → **New teacher? Create an account**,
 2. Open `https://<url>/`, create a teacher account with the join code, and sign in.
 3. Create course → enroll a student → create & start a lecture → the QR appears and refreshes every 15 s.
 4. Check response headers: `Cache-Control: no-store` on `/api/*`, cookie has `HttpOnly; Secure; SameSite=Strict`.
-5. Look at the Worker's CPU-time metric after a few logins and a lecture: Free allows 10 ms/request. If an endpoint is close, tell me which one.
+5. Check the Worker's CPU-time metric after a few logins and a lecture: Free allows 10 ms/request. Investigate and optimize any endpoint approaching the limit.
 6. Run `API=https://<url> npm run smoke` only against a **throwaway** deployment (it creates data; it reads the join code from `backend/.dev.vars`, so it only works for a deployment that uses the same join code).

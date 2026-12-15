@@ -1,7 +1,6 @@
 # Student app (Flutter) — English / العربية
 
-**Build status: NOT compiled or tested in the authoring sandbox** (no Flutter/Dart SDK and pub.dev were unreachable).
-Everything here was written against well-known APIs but must be verified on a machine with Flutter:
+This snapshot predates the current Flutter build and device verification. Refer to the top-level project documentation for current status.
 
 ```bash
 cd mobile

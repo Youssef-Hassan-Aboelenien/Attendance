@@ -58,15 +58,15 @@ cd backend && npm run typecheck && npm test       # 61 tests (incl. the Free-pla
 cd web && npm run typecheck && npm test           # 11 tests
 cd backend && npm run db:reset:local && npm run dev   # terminal 1
 cd backend && npm run smoke                       # terminal 2 (needs web/dist built to also check the site)
-cd mobile && flutter test                         # NOT run in authoring environment
+cd mobile && flutter test
 ```
 `docs/TESTING.md` lists what each suite covers.
 ## 26–27. Build
-`cd web && npm run build` → `web/dist`. Android: `cd mobile && flutter build apk --release --dart-define=API_BASE_URL=https://<worker-url>` (not run here).
+`cd web && npm run build` → `web/dist`. Android: `cd mobile && flutter build apk --release --dart-define=API_BASE_URL=https://<worker-url>`.
 ## 28–33. Cloudflare deployment
 `docs/DEPLOYMENT.md` (create D1, migrations, secrets, `wrangler deploy`, teacher join code, verification).
 ## 34. Troubleshooting
-* *Error 1102 / "exceeded CPU" after deploying* → tell me which endpoint (Worker CPU-time metric); every endpoint was designed to be far below the Free plan's 10 ms. · *429 / Error 1027* → the 100 000 requests/day Free limit; raise `POLL_MS` in `web/src/pages/LectureLive.tsx`. · *403 CSRF_REJECTED* → website must send `X-Requested-With` and be on the same origin. · *App can't reach the server on the emulator* → use `10.0.2.2` and a debug cleartext manifest, or https. · *Camera black / denied* → grant permission in Android settings; the app shows instructions. · *QR says expired* → scan the code currently displayed; phone and server clocks don't matter, but network delay does (≤ a few hundred ms is fine). · *Port 8787 busy* → stop old `wrangler dev`.
+* *Error 1102 / "exceeded CPU" after deploying* → inspect the Worker CPU-time metric and identify the endpoint; each endpoint is designed to stay below the Free plan's 10 ms limit. · *429 / Error 1027* → the 100 000 requests/day Free limit; raise `POLL_MS` in `web/src/pages/LectureLive.tsx`. · *403 CSRF_REJECTED* → website must send `X-Requested-With` and be on the same origin. · *App can't reach the server on the emulator* → use `10.0.2.2` and a debug cleartext manifest, or https. · *Camera black / denied* → grant permission in Android settings; the app shows instructions. · *QR says expired* → scan the code currently displayed; phone and server clocks don't matter, but network delay does (≤ a few hundred ms is fine). · *Port 8787 busy* → stop old `wrangler dev`.
 ## 35–36. Security and attestation
 `docs/SECURITY.md`. Rotating QR codes + device binding deter casual fraud but **cannot guarantee physical presence or stop live QR relaying**. Play Integrity / App Attest are **not implemented** (they need a Google Cloud project / Apple developer account and a physical device); devices are recorded as unattested.
 ## 37. Costs and limits
@@ -77,4 +77,4 @@ D1 Time Travel (7 days Free / 30 days Paid) and `wrangler d1 export` — see `do
 Play Integrity / App Attest verification; hardware-backed keys; e-mail password reset; an admin screen; WebSocket/Durable Object live updates; Playwright end-to-end tests; iOS build; Argon2id via a vetted WASM module if verified on Workers.
 
 ## Limitations (summary)
-Real Free-plan CPU time not measured under production traffic · APK uses debug signing and is not Play Store-ready · no e-mail password reset (a forgotten teacher password needs the optional admin) · fast password hash (see SECURITY §2) · a university ID is not secret (see `docs/SECURITY.md`) · Arabic department names were written by me — please confirm them.
+Real Free-plan CPU time not measured under production traffic · APK uses debug signing and is not Play Store-ready · no e-mail password reset (a forgotten teacher password needs the optional admin) · fast password hash (see SECURITY §2) · a university ID is not secret (see `docs/SECURITY.md`).
