@@ -1,0 +1,17 @@
+{
+  // Used only by the Vitest Workers integration. No assets, in-memory D1, test-only secret.
+  "name": "attendance-api-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ENVIRONMENT": "test",
+    "ALLOWED_ORIGINS": "https://teacher.example.test",
+    "TEACHER_SIGNUP_CODE": "test-join-code-2026",
+    "CREDENTIAL_PEPPER": "test-only-pepper-test-only-pepper-0123456789",
+    "QR_SIGNING_SECRET": "test-only-secret-test-only-secret-0123456789"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "attendance-test", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}

@@ -1,0 +1,28 @@
+name: attendance_student
+description: Student attendance app (QR scanning + device-bound proof). Arabic / English.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+# NOTE: package versions below could NOT be verified against pub.dev from the build sandbox
+# (network blocked). Run `flutter pub get`; if resolution fails adjust the constraint to the
+# newest compatible release and commit the generated pubspec.lock.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  flutter_secure_storage: ^9.2.0
+  mobile_scanner: ^6.0.0
+  cryptography: ^2.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

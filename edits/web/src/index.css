@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+html[dir="rtl"] { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif; }
+/* Keep digits, ids, e-mail and codes readable and left-to-right inside RTL text. */
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }

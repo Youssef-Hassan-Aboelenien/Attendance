@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored) for `wrangler dev`. Placeholders only - generate your own values:
+#   openssl rand -base64 48
+ENVIRONMENT=development
+QR_SIGNING_SECRET=replace-with-at-least-32-random-characters
+# Keys the password hash. Do NOT reuse the QR secret. Changing it later invalidates every password.
+CREDENTIAL_PEPPER=replace-with-another-32-plus-random-characters
+# The join code your institution gives its teachers so they can create their own account on the website.
+# Leave empty to DISABLE teacher sign-up. Not a password: anyone who knows it can become a teacher.
+TEACHER_SIGNUP_CODE=choose-a-join-code-at-least-8-characters

@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+dist/
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+**/.kotlin/
+*.keystore
+*.jks
+key.properties
+local.properties

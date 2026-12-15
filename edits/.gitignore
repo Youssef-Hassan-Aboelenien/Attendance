@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+dist/
+build/
+.dart_tool/
+*.keystore
+*.jks
+key.properties
+local.properties
